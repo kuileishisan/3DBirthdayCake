@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 粒子生日蛋糕</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+</head>
+<body>
+
+  <!-- 隐藏画布：用于文字粒子采样 -->
+  <canvas id="textCanvas"></canvas>
+
+  <!-- 加载动画 -->
+  <div class="loader hidden" id="loader">
+    <span>正在为你准备惊喜</span>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- 开场输入界面 -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2c.5 0 1 .4 1 1v1h-2V3c0-.6.5-1 1-1z"/>
+          <path d="M8 6h8v2H8z"/>
+          <path d="M6 8h12v2H6z"/>
+          <path d="M5 10h14v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V10z"/>
+          <path d="M9 14h6M9 17h6"/>
+        </svg>
+      </div>
+      <div class="intro-title">Happy Birthday</div>
+      <div class="intro-subtitle">为 你 定 制 专 属 粒 子 蛋 糕</div>
+
+      <div class="form-group">
+        <label class="form-label" for="nameInput">你 的 名 字</label>
+        <input type="text" class="form-input" id="nameInput" placeholder="请输入你的名字" maxlength="20" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="dateInput">出 生 日 期</label>
+        <input type="date" class="form-input" id="dateInput">
+      </div>
+
+      <button class="submit-btn" id="submitBtn">点 亮 蛋 糕</button>
+    </div>
+  </div>
+
+  <!-- 主界面覆盖层 -->
+  <div class="overlay">
+    <div class="header">
+      <div class="greeting">
+        Happy Birthday
+        <span class="name"></span>
+      </div>
+      <div class="birthday-info"></div>
+      <div class="divider"></div>
+    </div>
+    <div class="footer">
+      <div class="action-row">
+        <button class="blow-btn" id="blowBtn">吹 灭 蜡 烛</button>
+        <button class="reset-btn" id="resetBtn">重 新 定 制</button>
+      </div>
+      <div class="hint">拖拽旋转视角 · 滚轮缩放 · 名字将以粒子形式悬浮于蛋糕上方</div>
+    </div>
+  </div>
+
+  <!-- 麦克风吹气提示弹窗 -->
+  <div class="mic-modal" id="micModal">
+    <div class="mic-card">
+      <div class="mic-icon-wrap">
+        <div class="mic-pulse"></div>
+        <svg viewBox="0 0 24 24" class="mic-icon">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </div>
+      <div class="mic-title">对准麦克风吹气</div>
+      <div class="mic-desc">请将嘴靠近手机/电脑麦克风<br>轻轻吹气来吹灭蜡烛</div>
+      <div class="mic-level">
+        <div class="mic-level-fill" id="micLevelFill"></div>
+      </div>
+      <div class="mic-status" id="micStatus">正在聆听...</div>
+      <button class="mic-cancel" id="micCancel">取消，直接吹灭</button>
+    </div>
+  </div>
+
+  <!-- Three.js 依赖 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+  <!-- 主脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>
